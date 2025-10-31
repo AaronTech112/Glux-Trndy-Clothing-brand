@@ -1,0 +1,520 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLUX TRNDY - About</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- AOS for animations -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Google Fonts (Montserrat for bold, urban typography) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #fff;
+            color: #000;
+            overflow-x: hidden;
+        }
+        /* Sticky Navbar */
+        .navbar {
+            background-color: #000;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #fff !important;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+        }
+        .navbar-brand img {
+            width: 40px;
+            margin-right: 10px;
+        }
+        .navbar-nav .nav-link {
+            color: #fff !important;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin: 0 15px;
+            transition: color 0.3s ease;
+        }
+        .navbar-nav .nav-link:hover {
+            color: #999 !important;
+        }
+        .navbar-icons {
+            display: flex;
+            align-items: center;
+        }
+        .cart-icon {
+            position: relative;
+            color: #fff;
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: color 0.3s ease;
+        }
+        .cart-icon:hover {
+            color: #999;
+        }
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: #666;
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 50%;
+            padding: 2px 6px;
+            min-width: 20px;
+            text-align: center;
+        }
+        .profile-icon {
+            color: #fff;
+            font-size: 1.5rem;
+            margin: 0 15px;
+            transition: color 0.3s ease;
+        }
+        .profile-icon:hover {
+            color: #999;
+        }
+        .btn-login {
+            background-color: #fff;
+            color: #000;
+            font-weight: 700;
+            padding: 8px 20px;
+            border-radius: 0;
+            transition: all 0.3s ease;
+        }
+        .btn-login:hover {
+            background-color: #666;
+            color: #fff;
+        }
+        .cart-mobile {
+            display: none;
+            position: relative;
+            color: #fff;
+            font-size: 1.5rem;
+            margin-left: 15px;
+        }
+        .cart-mobile:hover {
+            color: #999;
+        }
+        /* About Section */
+        .about-section {
+            padding: 0;
+            background-color: #fff;
+        }
+        .hero-section {
+            position: relative;
+            height: 60vh;
+            overflow: hidden;
+        }
+        .hero-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+        }
+        .hero-overlay h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+        .story-section {
+            padding: 60px 0;
+        }
+        .story-section h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+        .story-section p {
+            font-size: 1.1rem;
+            font-weight: 400;
+            line-height: 1.6;
+            color: #333;
+        }
+        .story-image {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+        .mission-vision-section {
+            padding: 60px 0;
+            background-color: #f8f8f8;
+        }
+        .mission-vision-section h3 {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+        .mission-vision-section p {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #333;
+        }
+        .core-values-section {
+            padding: 60px 0;
+            text-align: center;
+        }
+        .core-values-section h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 40px;
+        }
+        .value-item {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #000;
+            margin-bottom: 20px;
+        }
+        .cta-section {
+            padding: 60px 0;
+            background-color: #000;
+            color: #fff;
+            text-align: center;
+        }
+        .cta-section h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+        .cta-section p {
+            font-size: 1.2rem;
+            font-weight: 400;
+            margin-bottom: 30px;
+        }
+        .btn-shop-now {
+            background-color: #fff;
+            color: #000;
+            font-weight: 700;
+            padding: 10px 30px;
+            border-radius: 0;
+            transition: all 0.3s ease;
+        }
+        .btn-shop-now:hover {
+            background-color: #666;
+            color: #fff;
+        }
+        /* Footer */
+        .footer {
+            background-color: #000;
+            padding: 40px 0;
+            color: #fff;
+        }
+        .footer a {
+            color: #999;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .footer a:hover {
+            color: #fff;
+        }
+        .social-icons a {
+            font-size: 1.5rem;
+            margin: 0 10px;
+            color: #999;
+        }
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero-overlay h1 {
+                font-size: 2rem;
+            }
+            .story-section h2 {
+                font-size: 1.8rem;
+            }
+            .story-section p {
+                font-size: 1rem;
+            }
+            .mission-vision-section h3 {
+                font-size: 1.5rem;
+            }
+            .mission-vision-section p {
+                font-size: 0.9rem;
+            }
+            .core-values-section h2 {
+                font-size: 1.8rem;
+            }
+            .value-item {
+                font-size: 1.2rem;
+            }
+            .cta-section h2 {
+                font-size: 1.8rem;
+            }
+            .cta-section p {
+                font-size: 1rem;
+            }
+            .navbar-brand {
+                font-size: 1.5rem;
+            }
+            .navbar-brand img {
+                width: 30px;
+            }
+            .navbar-icons {
+                display: none;
+            }
+            .cart-mobile {
+                display: inline-block;
+            }
+            .btn-login {
+                margin: 10px 0;
+            }
+        }
+        @media (min-width: 769px) {
+            .cart-mobile {
+                display: none;
+            }
+        }
+
+        /* WhatsApp Floating Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px rgba(0,0,0,0.2);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+            color: white;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+    <!-- Sticky Navbar -->
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+            <a class="navbar-brand" href="{% url 'home' %}">
+                <img src="{% static 'images/logo.png' %}" style="width: 60px;" alt="GLUX TRNDY Logo">
+                <span>GLUX TRNDY</span>
+            </a>
+            <a href="{% url 'cart' %}" class="cart-mobile">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-count" id="cartCountMobile">{{ cart_count }}</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation" style="">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home' %}">Home</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="{% url 'shop' %}" id="shopDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Shop
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="shopDropdown">
+                            <li><a class="dropdown-item" href="{% url 'shop' %}?search={{ request.GET.search|urlencode }}">All</a></li>
+                            {% for category in categories %}
+                                <li><a class="dropdown-item" href="{% url 'shop' %}?category={{ category.id }}&search={{ category.name|urlencode }}">{{ category.name }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'lookbook' %}">Lookbook</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'upcoming_merch' %}">Coming Soon</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'about' %}">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'contact' %}">Contact</a>
+                    </li>
+                </ul>
+                <div class="navbar-icons ms-3">
+                    <a href="{% url 'cart' %}" class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="cart-count" id="cartCount">{{ cart_count }}</span>
+                    </a>
+                    <a href="{% url 'profile' %}" class="profile-icon">
+                        <i class="fas fa-user"></i>
+                    </a>
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'logout_user' %}" class="btn btn-login" title="Logout">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </a>
+                    {% else %}
+                        <a href="{% url 'login_user' %}" class="btn btn-login">Login</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+
+    <!-- About Section -->
+    <section class="about-section">
+        <!-- Hero Section -->
+        <div class="hero-section" data-aos="fade-in">
+            <img src="{% static 'images/IMG-20251031-WA0002.jpg' %}" alt="About Hero" class="hero-image">
+            <div class="hero-overlay">
+                <h1>Stay Real. Stay Trendy.</h1>
+            </div>
+        </div>
+
+        <!-- Story Section -->
+        <div class="story-section" data-aos="fade-up">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <h2>Our Story — GLUX TRNDY</h2>
+                        <p>Born in 2024, GLUX TRNDY is more than just a clothing brand — it’s a movement for the streets. We represent bold energy, raw creativity, and that unfiltered confidence that turns heads wherever you step.</p>
+                        <p>Every collection tells a story of individuality and ambition. Our designs merge street energy with refined craftsmanship, creating pieces that aren’t just worn — they’re experienced. From statement cuts to daring details, every release reflects the mindset of forward thinkers and visionaries.</p>
+                        <p>At GLUX TRNDY, we don’t follow trends — we set them. From the fabrics to the fits, everything is built to make you stand out and feel like your most authentic self.</p>
+                        <p>We’re on a mission to take street fashion to a whole new level, repping the culture and pushing boundaries with every design. This is just the beginning — the world’s about to see what real trendsetters look like.</p>
+                        <p><strong>GLUX TRNDY — Stay Real. Stay Trendy.</strong></p>
+                    </div>
+                    <div class="col-md-6">
+                        <img src="{% static 'images/IMG-20251031-WA0003.jpg' %}" alt="Brand Story" class="story-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mission & Vision Section -->
+        <div class="mission-vision-section" data-aos="fade-up" data-aos-delay="100">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-6 mb-4">
+                        <h3>Our Mission</h3>
+                        <p>At GLUX TRNDY, our mission is to create streetwear that reflects bold energy and authentic ambition. We merge refined design with raw street culture — empowering individuals to wear confidence, creativity, and purpose with pride.</p>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <h3>Our Vision</h3>
+                        <p>We envision a global movement where originality leads the culture. GLUX TRNDY stands at the forefront — redefining streetwear for forward thinkers who move with purpose and never settle.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Core Values Section -->
+        <div class="core-values-section" data-aos="fade-up" data-aos-delay="200">
+            <div class="container">
+                <h2>Core Values</h2>
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="value-item">Relentless Ambition</div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="value-item">Discipline</div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="value-item">Authenticity</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <div class="cta-section" data-aos="fade-up" data-aos-delay="300">
+            <div class="container">
+                <h2>Wear Your Ambition</h2>
+                <p>Join the GLUX TRNDY movement and explore our latest drops.</p>
+                <a href="shop.html" class="btn btn-shop-now">Shop Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5>GLUX TRNDY</h5>
+                    <p>Forever Relentless. Blending luxury with street culture.</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="{% url 'shop' %}">Shop</a></li>
+                        <li><a href="{% url 'about' %}">About</a></li>
+                        <li><a href="{% url 'contact' %}">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>Follow Us</h5>
+                    <div class="social-icons">
+                        <a href="https://www.instagram.com/gluxtrndy" target="_blank" ><i class="fab fa-instagram"></i></a>
+                        <a href="https://x.com/suxesluxthread?s=09" target="_blank" ><i class="fab fa-twitter"></i></a>
+                        <a href="https://vm.tiktok.com/ZMSMBxJxd/"  target="_blank"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://www.facebook.com/share/1BaX5FKtN8/?mibextid=wwXIfr"  target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="https://snapchat.com/t/BlyuoWwi" target="_blank"><i class="fab fa-snapchat"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr>
+            <div class="text-center">
+                <p><a href="{% url 'terms' %}">Terms & Conditions</a> | <a href="{% url 'privacy_policy' %}">Privacy Policy</a></p>
+                <p>© 2025 GLUX TRNDY. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS and Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AOS JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+
+
+    </script>
+
+    <!-- WhatsApp Float Button -->
+    <a href="https://wa.me/2349068985577" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <script type="text/javascript">
+        window.omnisend = window.omnisend || [];
+        omnisend.push(["brandID", "68e3b4293feff11a0dacc0b1"]);
+        omnisend.push(["track", "$pageViewed"]);
+        !function(){var e=document.createElement("script");e.type="text/javascript",e.async=!0,e.src="https://omnisnippet1.com/inshop/launcher-v2.js";var t=document.getElementsByTagName("script")[0];t.parentNode.insertBefore(e,t)}();
+    </script>
+</body>
+
+
+</html>
